@@ -7,6 +7,7 @@ import torch
 from sklearn.metrics import classification_report, confusion_matrix, precision_recall_curve, precision_recall_fscore_support, roc_auc_score, roc_curve, f1_score
 from torch_geometric.loader import DataLoader
 import yaml
+import click
 
 from data import get_data
 from logger import get_logger
@@ -15,8 +16,6 @@ import lovely_tensors as lt
 
 from model import get_model
 lt.monkey_patch()
-
-TRIAL_DIR = "results/study_2025-01-30_09-57-24_DoubleWindow/trial_1"
 
 
 def test_anomaly(trial_dir, model, loss_fn, test_batch, val_batch, test_labels, num_nodes, tracker):
@@ -199,15 +198,17 @@ def test(model, loss_fn, val_batch, tracker, metric="loss", graph_classification
         raise ValueError(f"Invalid metric: {metric}")
 
 
-if __name__ == "__main__":    
+@click.command()
+@click.option("--trial-dir", required=True, type=click.Path(exists=True, file_okay=False, path_type=str))
+def cli(trial_dir):
     # Load hyperparameters yaml
-    with open(f"{TRIAL_DIR}/hyperparams.yaml", "r") as f:
+    with open(f"{trial_dir}/hyperparams.yaml", "r") as f:
         hyperparams = yaml.safe_load(f)
         
     data_path = hyperparams["data_path"]
     edges_directed = hyperparams["edges_directed"]
     
-    logger = get_logger("test", f"{TRIAL_DIR}/reprise.log")
+    logger = get_logger("test", f"{trial_dir}/reprise.log")
     
     train_data, val_data, (x_test_data, test_labels), (num_nodes, num_edges) = get_data(
         data_path, edges_directed=edges_directed, logger=logger
@@ -223,4 +224,8 @@ if __name__ == "__main__":
     )
 
     logger.info("\n=== Test Performance ===")
-    test_anomaly(TRIAL_DIR, model, x_test_data, val_batch, test_labels, num_nodes, logger)
+    test_anomaly(trial_dir, model, x_test_data, val_batch, test_labels, num_nodes, logger)
+
+
+if __name__ == "__main__":
+    cli()

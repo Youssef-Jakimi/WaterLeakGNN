@@ -84,11 +84,12 @@ pip install -r requirements.txt
 ### Train and Test
 
 ```bash
-python train.py
-python test.py
+python run.py preprocess --parameters params/params.yaml
+python run.py train --parameters params/params.yaml
+python run.py test --trial-dir results/study_YYYY-MM-DD_HH-MM-SS_NodeGraph/trial_0
 ```
 
-> Configuration options can be modified directly in the script or through arguments.
+> `train` creates the `results/study_...` folder automatically. Use that folder for `test`.
 
 ### Run Experiments
 

@@ -1,0 +1,24 @@
+click
+einops
+lovely-tensors
+matplotlib
+numpy
+optuna
+pandas
+Pillow
+scikit-learn
+scipy
+seaborn
+statsmodels
+torch
+torch-geometric
+torchmetrics
+tqdm
+PyYAML
+wandb
+colorlog
+
+# PyTorch Geometric may need platform-specific wheels depending on your
+# Python, Torch, and CUDA/CPU setup. If `pip install -r requirements.txt`
+# does not resolve it cleanly, follow the official PyG install guide for
+# the matching Torch version.
